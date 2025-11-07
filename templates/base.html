@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Портфолио{% endblock %}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block meta %}{% endblock %}
+</head>
+<body>
+  {% include "_partials/_nav.html" %}
+  {% include "_partials/_messages.html" %}
+  <main class="container">{% block content %}{% endblock %}</main>
+  {% include "_partials/_footer.html" %}
+</body>
+</html>

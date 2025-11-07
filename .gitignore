@@ -1,0 +1,29 @@
+# cat > .gitignore << 'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Django
+*.log
+db.sqlite3
+media/
+staticfiles/
+.env
+.env.*
+*.env
+
+# Виртуальные окружения
+venv/
+.venv/
+ENV/
+env/
+pip-wheel-metadata/
+
+# IDE / ОС
+.vscode/
+.idea/
+.DS_Store
+EOF

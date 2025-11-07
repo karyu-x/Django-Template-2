@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Проекты — Портфолио{% endblock %}
+{% block content %}
+<div class="container">
+  <form class="filters" method="get">
+    <input name="q" value="{{ q }}" placeholder="Поиск по названию…" />
+    <select name="skill">
+      <option value="">Все навыки</option>
+      {% for s in skills %}
+        <option value="{{ s.name }}" {% if s.name == current_skill %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn">Найти</button>
+  </form>
+
+  <section class="grid">
+    {% for project in page_obj.object_list %}
+      <a class="card-link" href="{% url 'portfolio:project_detail' slug=project.slug %}">
+        {% include "_partials/_card_project.html" with project=project %}
+      </a>
+    {% empty %}
+      <p class="empty">Пока нет проектов. <a href="?">Сбросить фильтры</a></p>
+    {% endfor %}
+  </section>
+
+  <nav class="pager">
+    {% if page_obj.has_previous %}
+      <a href="?{% if q %}q={{ q }}&{% endif %}{% if current_skill %}skill={{ current_skill }}&{% endif %}page={{ page_obj.previous_page_number }}">← Назад</a>
+    {% endif %}
+    <span>Стр. {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?{% if q %}q={{ q }}&{% endif %}{% if current_skill %}skill={{ current_skill }}&{% endif %}page={{ page_obj.next_page_number }}">Вперёд →</a>
+    {% endif %}
+  </nav>
+</div>
+{% endblock %}

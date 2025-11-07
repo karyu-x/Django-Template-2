@@ -1,0 +1,22 @@
+<article class="card">
+  {% if project.image %}
+    <img class="card__img" src="{{ project.image.url }}" alt="{{ project.title }}">
+  {% else %}
+    <div class="card__img card__img--placeholder" aria-label="Нет обложки"></div>
+  {% endif %}
+
+  <div class="card__body">
+    <h3 class="card__title">{{ project.title }}</h3>
+    <p class="card__desc">{{ project.description|truncatechars:140 }}</p>
+
+    <div class="card__meta">
+      {% for s in project.technology.all %}
+        <span class="tag">{{ s.name }}</span>
+      {% empty %}<span class="tag tag--muted">No tech</span>{% endfor %}
+    </div>
+
+    {% if project.url %}
+      <div class="card__actions"><a class="btn" href="{{ project.url }}">Open</a></div>
+    {% endif %}
+  </div>
+</article>

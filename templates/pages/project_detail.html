@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — Портфолио{% endblock %}
+
+{# SEO: дополняем head родителя #}
+{% block meta %}{{ block.super }}
+  <meta name="description" content="{{ project.description|truncatechars:150 }}">
+{% endblock %}
+
+{% block content %}
+<article class="project">
+  <h1>{{ project.title }}</h1>
+
+  {% if project.image %}
+    <img class="heroimg" src="{{ project.image.url }}" alt="{{ project.title }}">
+  {% endif %}
+
+  <p class="lead">{{ project.description|default:"—" }}</p>
+
+  <div class="tags">
+    {% for s in project.technology.all %}
+      <span class="tag">{{ s.name }}</span>
+    {% empty %}
+      <span class="tag tag--muted">No tech</span>
+    {% endfor %}
+  </div>
+
+  {% if project.url %}
+    <a class="btn" href="{{ project.url }}">Open</a>
+  {% endif %}
+</article>
+{% endblock %}
